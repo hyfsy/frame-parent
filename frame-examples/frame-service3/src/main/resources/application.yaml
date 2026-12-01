@@ -1,0 +1,12 @@
+#debug: true
+server:
+  port: 8085
+spring:
+  application:
+    name: demo-service
+#  jackson:
+#    parser:
+#      allow-unquoted-control-chars: true
+frame:
+  shadow:
+    enabled: true

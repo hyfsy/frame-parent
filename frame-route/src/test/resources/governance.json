@@ -1,0 +1,60 @@
+{
+  "serviceGovernanceConfigs": {
+    "demo-service": {
+      "serviceName": "demo-service",
+      "messageGrayConfig": null,
+      "swimmingLaneConfig": {
+        "strict": false,
+        "swimmingLaneMap": {
+          "": {
+            "tag": "",
+            "rules": [],
+            "enableRules": true,
+            "ratio": 100,
+            "fallbackTag": null,
+            "priority": 0
+          },
+          "hyf": {
+            "tag": "hyf",
+            "rules": [
+              {
+                "paths": [
+                  "/**"
+                ],
+                "conditionMode": "ALL",
+                "restItems": null,
+                "priority": 0
+              }
+            ],
+            "enableRules": true,
+            "ratio": 0,
+            "fallbackTag": null,
+            "priority": 0
+          },
+          "hyf1": {
+            "tag": "hyf1",
+            "rules": [],
+            "enableRules": true,
+            "ratio": 0,
+            "fallbackTag": "hyf",
+            "priority": 0
+          }
+        }
+      },
+      "availabilityZoneConfig": null,
+      "losslessConfig": {
+        "enabled": true,
+        "notify": true,
+        "delayTime": 1
+      }
+    },
+    "test_gateway": {
+      "serviceName": "test_gateway",
+      "losslessConfig": {
+        "enabled": true,
+        "notify": true,
+        "delayTime": 1
+      }
+    }
+  }
+}

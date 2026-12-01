@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="io.github.hyfsy.frame.examples.service.db.mapper.TestMapper">
+
+    <select id="findAll_Xml"
+            parameterType="map"
+            resultType="io.github.hyfsy.frame.examples.service.db.mapper.TestMapper$Test">
+        select c_id as id, c_revision as revision from t_test;
+    </select>
+
+</mapper>

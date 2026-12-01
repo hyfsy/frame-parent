@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.github.hyfsy</groupId>
+        <artifactId>frame-parent</artifactId>
+        <version>${frame-parent.version}</version>
+    </parent>
+    <artifactId>frame-plugin</artifactId>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>frame-plugin-api</module>
+        <module>frame-plugin-core</module>
+        <module>frame-plugin-client</module>
+        <module>demo-plugin-api</module>
+        <module>demo-plugin-impl</module>
+        <module>demo-plugin-service</module>
+        <module>demo-traditional-application</module>
+        <module>demo-traditional-plugin</module>
+    </modules>
+
+</project>

@@ -1,0 +1,37 @@
+nohup /root/.apps/run.sh &
+
+
+sudo vim /etc/systemd/system/pc
+
+[Unit]
+Description=Plugin Center
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/.apps
+ExecStart=/usr/bin/java -jar /root/.apps/demo-traditional-application-1.0.0-SNAPSHOT.jar --mes.frame.plugin.load-dir=/root/.apps/plugins
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=Plugin_Center
+
+[Install]
+WantedBy=multi-user.target
+
+
+
+
+
+
+# 重载 systemd 配置
+sudo systemctl daemon-reload
+# 开机自启
+sudo systemctl enable pc
+# 启动服务
+sudo systemctl start pc
+
+
+

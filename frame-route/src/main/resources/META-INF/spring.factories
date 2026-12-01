@@ -1,0 +1,23 @@
+# AutoConfiguration
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  io.github.hyfsy.frame.core.route.spring.SpringConfiguration,\
+  io.github.hyfsy.frame.core.route.discovery.DiscoveryAutoConfiguration,\
+  io.github.hyfsy.frame.core.route.RouteAutoConfiguration,\
+  io.github.hyfsy.frame.core.route.governance.GovernanceConfiguration,\
+  io.github.hyfsy.frame.core.route.governance.config.GovernanceConfigConfiguration,\
+  io.github.hyfsy.frame.core.route.shadow.ShadowConfiguration,\
+  io.github.hyfsy.frame.core.route.mock.MockConfiguration
+
+# Spring Application Run Listeners
+org.springframework.boot.SpringApplicationRunListener=\
+  io.github.hyfsy.frame.core.route.governance.lossless.readiness.ReadinessStateSwitcher,\
+  io.github.hyfsy.frame.core.route.shadow.log.ShadowLogBootstrapApplicationListener
+
+## Application Listeners
+#org.springframework.context.ApplicationListener=\
+#  io.github.hyfsy.frame.core.route.shadow.cache.redis.redisson.RedissonLogPatch
+#  io.github.hyfsy.frame.core.route.shadow.log.ShadowLogBootstrapApplicationListener
+
+## Application Context Initializers
+#org.springframework.context.ApplicationContextInitializer=\
+#  io.github.hyfsy.frame.core.route.shadow.log.ShadowLogApplicationContextInitializer

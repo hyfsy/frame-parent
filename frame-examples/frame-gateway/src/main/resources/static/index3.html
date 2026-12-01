@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <title>Application</title>
+</head>
+<body>
+
+<button type="button" onclick="connect()">connect</button>
+<br/>
+<button type="button" onclick="send()">send</button>
+<br/>
+<button type="button" onclick="closeS()">close</button>
+<br/>
+
+<script>
+
+    var socketI = null;
+
+    function connect() {
+        console.info("connect");
+        // socket = new WebSocket("ws://localhost:8088/api/v1/ws/test");
+        var socket = new WebSocket("ws://localhost:8088/api/gws", 'api.v1');
+        // socket = new WebSocket("ws://localhost:8088/api/ws", 'api.v1');
+        socket.onopen = function (event) {
+            console.info("onopen", event);
+        }
+        socket.onmessage = function (event) {
+
+            var message = JSON.parse(event.data);
+            if (message == null) {
+                console.error("websocket: message is null");
+                return;
+            }
+            if (message.version !== 1) { // 非标准体
+                console.error("websocket: message body version not supported, message: ", message);
+                socket.close();
+                return;
+            }
+            if (message.type === "CLOSE" || message.type === "CHANNEL_CLOSE") {
+                console.info("websocket: connection closed");
+                socket.close();
+                return;
+            }
+            if (message.type !== "REQ" && message.type !== "RESP") {
+                console.info("websocket: receive " + message.type);
+                return;
+            }
+
+            var payload = null;
+            try {
+                payload = JSON.parse(message.payload);
+            } catch (e) {
+                handleMessage(event, message.payload);
+                return;
+            }
+            if (!payload.status) { // 非response体
+                handleMessage(event, payload);
+                return;
+            }
+            if (!payload.status.success) {
+                console.error("websocket: [" + payload.status.errorCode + " " + payload.status.errorMessage + "]: " + payload.status.errorInfo);
+                socket.close();
+                return;
+            }
+
+            handleMessage(event, payload);
+        }
+        socket.onclose = function (event) {
+            console.info("onclose", event);
+        }
+        socket.onerror = function (event) {
+            console.info("onerror", event);
+        }
+        socketI = socket;
+        return socket;
+    }
+
+    function handleMessage(event, payload) {
+        console.info("onmessage", event, payload);
+    }
+
+    var data = {
+        version: 1,
+        messageId: 1,
+        // service: "gw",
+        service: "demo",
+        endpoint: "/demo/1",
+        headers: {
+            "h1": "h1"
+        },
+        payload: {
+            "a": "1",
+            "b": 2,
+            "c": {
+                "a": 1
+            }
+        }
+    };
+
+    function send() {
+        console.info("send");
+        socketI.send(JSON.stringify(data));
+    }
+
+    function closeS() {
+        console.info("close");
+        socketI.close(1000);
+    }
+
+</script>
+</body>
+</html>

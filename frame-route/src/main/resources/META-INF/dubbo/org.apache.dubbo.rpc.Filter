@@ -1,0 +1,3 @@
+route-provider=io.github.hyfsy.frame.core.route.dubbo.RouteProviderFilter
+route-consumer=io.github.hyfsy.frame.core.route.dubbo.RouteConsumerFilter
+route-request-consumer=io.github.hyfsy.frame.core.route.dubbo.DubboRouteRequestConsumerFilter

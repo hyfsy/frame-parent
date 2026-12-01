@@ -1,0 +1,1 @@
+java -jar demo-traditional-app-1.0.0-SNAPSHOT.jar --frame.plugin.load-dir=/root/.apps/plugins

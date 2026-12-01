@@ -1,0 +1,5 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  io.github.hyfsy.frame.websocket.config.WebSocketConfiguration,\
+  io.github.hyfsy.frame.websocket.config.GatewayWebSocketConfiguration,\
+  io.github.hyfsy.frame.websocket.config.WebFluxWebSocketConfiguration,\
+  io.github.hyfsy.frame.websocket.config.WebMvcWebSocketConfiguration

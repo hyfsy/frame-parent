@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: test_gateway
+server:
+  port: 8088
+frame:
+  websocket:
+    gateway:
+      service-name-mappings:
+        demo-service: demo
+        test_gateway: gw
+

@@ -1,0 +1,8 @@
+#spring:
+#  rhino-boot-turbo:
+#    enabled: false
+logging:
+  level:
+    org.springframework.boot.diagnostics.LoggingFailureAnalysisReporter: debug
+ribbon:
+  ServerListRefreshInterval: 5000

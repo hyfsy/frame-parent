@@ -1,0 +1,1 @@
+route=io.github.hyfsy.frame.core.route.dubbo.RouteStateRouterFactory

@@ -1,0 +1,20 @@
+create table t_message
+(
+    c_id                 bigint unsigned primary key,
+    c_uuid               binary(16),
+    c_his_uuid           binary(16),
+    c_creator_id         bigint unsigned,
+    c_created_timestamp  timestamp,
+    c_modifier_id        bigint unsigned,
+    c_modified_timestamp timestamp,
+    c_organization_id    bigint unsigned,
+    c_tenant_id          bigint unsigned,
+    c_revision           int unsigned,
+    c_is_deleted         tinyint unsigned,
+
+    c_locale             varchar(50),
+    c_type               varchar(50),
+    c_code               varchar(100),
+    c_message            varchar(500),
+    primary key (c_locale, c_type, c_code)
+);

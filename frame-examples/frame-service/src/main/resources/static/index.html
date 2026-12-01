@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服务治理控制台</title>
+    <link rel="stylesheet" href="governance.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">服务治理控制台</div>
+    <div class="global-bar">
+        <label>区域
+            <select id="globalRegion" class="inline-select"></select>
+        </label>
+        <label>命名空间
+            <select id="globalNamespace" class="inline-select"></select>
+        </label>
+        <button id="btnRefreshMeta" class="btn" type="button">刷新</button>
+        <button id="btnCreateRegion" class="btn" type="button">新增区域</button>
+        <button id="btnDeleteRegion" class="btn danger" type="button">删除当前区域</button>
+        <button id="btnCreateNamespace" class="btn" type="button">新增命名空间</button>
+        <button id="btnDeleteNamespace" class="btn danger" type="button">删除当前命名空间</button>
+    </div>
+</header>
+
+<nav class="tabs">
+    <button class="tab active" data-tab="tabNamespace" type="button">命名空间</button>
+    <button class="tab" data-tab="tabApplication" type="button">应用</button>
+    <button class="tab" data-tab="tabInstance" type="button">应用实例</button>
+    <button class="tab" data-tab="tabGroup" type="button">泳道组</button>
+    <button class="tab" data-tab="tabLane" type="button">泳道</button>
+    <button class="tab" data-tab="tabTagPolicy" type="button">标签策略</button>
+    <button class="tab" data-tab="tabRaw" type="button">原始接口</button>
+</nav>
+
+<main>
+    <!-- ==================== 命名空间 ==================== -->
+    <section id="tabNamespace" class="panel active">
+        <div class="card">
+            <h3>查询条件</h3>
+            <div class="form-row">
+                <label>名称<input id="nsQueryName" type="text" placeholder="按名称模糊查询"></label>
+                <label>标签<input id="nsQueryTags" type="text" placeholder="k1:v1,k2:v2"></label>
+                <button id="nsQuery" class="btn primary" type="button">查询</button>
+            </div>
+        </div>
+        <div class="card">
+            <h3>命名空间列表 <button id="nsReload" class="btn small" type="button">刷新</button></h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>区域</th><th>ID</th><th>名称</th><th>描述</th><th>标签</th><th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="nsTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==================== 应用 ==================== -->
+    <section id="tabApplication" class="panel">
+        <div class="card">
+            <h3>查询条件</h3>
+            <div class="form-row">
+                <label>命名空间 ID<input id="appQueryNamespaceId" type="text" placeholder="留空查全命名空间"></label>
+                <label>应用名称<input id="appQueryName" type="text"></label>
+                <label>应用 ID<input id="appQueryId" type="text"></label>
+                <label>标签<input id="appQueryTags" type="text" placeholder="k1:v1,k2:v2"></label>
+            </div>
+            <div class="form-row">
+                <label>Sentinel 启用
+                    <select id="appQuerySentinel" class="tri-select">
+                        <option value="">不限</option>
+                        <option value="true">是</option>
+                        <option value="false">否</option>
+                    </select>
+                </label>
+                <label>开关启用
+                    <select id="appQuerySwitch" class="tri-select">
+                        <option value="">不限</option>
+                        <option value="true">是</option>
+                        <option value="false">否</option>
+                    </select>
+                </label>
+                <button id="appQuery" class="btn primary" type="button">查询</button>
+            </div>
+        </div>
+        <div class="card">
+            <h3>
+                <button id="appCreate" class="btn primary small" type="button">新增应用</button>
+                <button id="appReload" class="btn small" type="button">刷新</button>
+            </h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>区域</th><th>命名空间</th><th>ID</th><th>名称</th><th>来源</th>
+                    <th>Sentinel</th><th>开关</th><th>标签</th><th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="appTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==================== 应用实例 ==================== -->
+    <section id="tabInstance" class="panel">
+        <div class="card">
+            <h3>查询条件</h3>
+            <div class="form-row">
+                <label>命名空间 ID<input id="instQueryNamespaceId" type="text" placeholder="留空查全命名空间"></label>
+                <label>应用名称<input id="instQueryAppName" type="text"></label>
+                <label>标签<input id="instQueryTags" type="text" placeholder="k1:v1,k2:v2"></label>
+                <button id="instQuery" class="btn primary" type="button">查询</button>
+            </div>
+        </div>
+        <div class="card">
+            <h3>应用实例列表 <button id="instReload" class="btn small" type="button">刷新</button></h3>
+            <table>
+                <thead>
+                <tr><th>应用 ID</th><th>IP</th><th>端口</th><th>标签</th></tr>
+                </thead>
+                <tbody id="instTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==================== 泳道组 ==================== -->
+    <section id="tabGroup" class="panel">
+        <div class="card">
+            <h3>查询条件</h3>
+            <div class="form-row">
+                <label>命名空间 ID<input id="groupQueryNamespaceId" type="text" placeholder="留空查全命名空间"></label>
+                <button id="groupQuery" class="btn primary" type="button">查询</button>
+            </div>
+        </div>
+        <div class="card">
+            <h3>
+                <button id="groupCreate" class="btn primary small" type="button">新增泳道组</button>
+                <button id="groupReload" class="btn small" type="button">刷新</button>
+            </h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th><th>名称</th><th>状态</th><th>入口应用</th><th>包含应用</th>
+                    <th>MQ 灰度</th><th>MQ 过滤侧</th><th>记录详情</th><th>金丝雀模型</th><th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="groupTableBody"></tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h3>泳道组标签查询</h3>
+            <div class="form-row">
+                <label>泳道组 ID<input id="groupTagGroupId" type="number"></label>
+                <button id="groupTagQuery" class="btn" type="button">查询标签</button>
+                <button id="groupAppQuery" class="btn" type="button">查询标签下应用</button>
+            </div>
+            <pre id="groupTagResult" class="result-box"></pre>
+        </div>
+    </section>
+
+    <!-- ==================== 泳道 ==================== -->
+    <section id="tabLane" class="panel">
+        <div class="card">
+            <h3>查询条件</h3>
+            <div class="form-row">
+                <label>命名空间 ID<input id="laneQueryNamespaceId" type="text" placeholder="留空查全命名空间"></label>
+                <label>泳道组 ID<input id="laneQueryGroupId" type="number" placeholder="必填"></label>
+                <button id="laneQuery" class="btn primary" type="button">查询</button>
+            </div>
+            <div class="form-row">
+                <label>泳道 ID<input id="laneDetailId" type="number" placeholder="查单个泳道详情"></label>
+                <button id="laneDetailQuery" class="btn" type="button">查询详情</button>
+            </div>
+        </div>
+        <div class="card">
+            <h3>
+                <button id="laneCreate" class="btn primary small" type="button">新增泳道</button>
+                <button id="laneReload" class="btn small" type="button">刷新</button>
+            </h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th><th>名称</th><th>泳道组 ID</th><th>目标标签</th>
+                    <th>启用</th><th>启用规则</th><th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="laneTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==================== 标签策略 ==================== -->
+    <section id="tabTagPolicy" class="panel">
+        <div class="card">
+            <h3>查询条件</h3>
+            <div class="form-row">
+                <label>来源<input id="policyQuerySource" type="text"></label>
+                <label>应用名称（必填）<input id="policyQueryAppName" type="text"></label>
+                <button id="policyQuery" class="btn primary" type="button">查询</button>
+            </div>
+        </div>
+        <div class="card">
+            <h3>
+                <button id="policyCreate" class="btn primary small" type="button">新增标签策略</button>
+                <button id="policyReload" class="btn small" type="button">刷新</button>
+            </h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th><th>应用名称</th><th>启用</th><th>比例</th><th>移除</th><th>规则</th><th>操作</th>
+                </tr>
+                </thead>
+                <tbody id="policyTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==================== 原始接口 ==================== -->
+    <section id="tabRaw" class="panel">
+        <div class="card">
+            <h3>原始接口调用</h3>
+            <div class="form-row">
+                <label>方法
+                    <select id="rawMethod">
+                        <option>GET</option>
+                        <option>POST</option>
+                        <option>DELETE</option>
+                    </select>
+                </label>
+                <label class="grow">路径
+                    <input id="rawPath" type="text" value="/governance/regions" class="mono">
+                </label>
+                <label class="grow">查询参数（a=1&amp;b=2）
+                    <input id="rawQuery" type="text" class="mono" placeholder="regionId=cn-east-1&amp;name=demo">
+                </label>
+                <button id="rawSend" class="btn primary" type="button">发送</button>
+            </div>
+            <pre id="rawResult" class="result-box">选择方法、填写路径与查询参数后发送。</pre>
+        </div>
+    </section>
+</main>
+
+<!-- ==================== 弹窗 ==================== -->
+<div id="modalMask" class="modal-mask hidden">
+    <div class="modal">
+        <h3 id="modalTitle">编辑</h3>
+        <div id="modalBody" class="modal-body"></div>
+        <div class="modal-footer">
+            <button id="modalCancel" class="btn" type="button">取消</button>
+            <button id="modalOk" class="btn primary" type="button">确定</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="governance.js"></script>
+</body>
+</html>

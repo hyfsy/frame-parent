@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <title>Application</title>
+</head>
+<body>
+
+<button type="button" onclick="connect()">connect</button>
+<br/>
+<button type="button" onclick="send()">send</button>
+<br/>
+<button type="button" onclick="closeS()">close</button>
+<br/>
+
+<script>
+
+    var socket = null;
+
+    function connect() {
+        console.info("connect");
+        // socket = new WebSocket("ws://localhost:8088/api/v1/ws/test");
+        socket = new WebSocket("ws://localhost:8088/api/gws", 'api.v1');
+        // socket = new WebSocket("ws://localhost:8088/api/ws", 'api.v1');
+        socket.onopen = function (event) {
+            console.info("onopen", event);
+        }
+        socket.onmessage = function (event) {
+            console.info("onmessage", event.data, event);
+        }
+        socket.onclose = function (event) {
+            console.info("onclose", event);
+        }
+        socket.onerror = function (event) {
+            console.info("onerror", event);
+        }
+    }
+
+    var data = {
+        version: 1,
+        messageId: 1,
+        // service: "gw",
+        service: "demo",
+        endpoint: "/demo/1",
+        headers: {
+            "h1": "h1"
+        },
+        payload: {
+            "a" : "1",
+            "b": 2,
+            "c": {
+                "a": 1
+            }
+        }
+    };
+
+    function send() {
+        console.info("send");
+        socket.send(JSON.stringify(data));
+    }
+
+    function closeS() {
+        console.info("close");
+        socket.close(1000);
+    }
+
+</script>
+</body>
+</html>

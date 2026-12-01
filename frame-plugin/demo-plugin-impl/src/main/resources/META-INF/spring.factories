@@ -1,0 +1,6 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  io.github.hyfsy.frame.plugin.demo.impl.ControllerConfiguration
+io.github.hyfsy.frame.plugin.api.Plugin=\
+  io.github.hyfsy.frame.plugin.demo.impl.TestControllerPlugin
+#  ,\
+#  io.github.hyfsy.frame.plugin.demo.impl.ErrorControllerPlugin

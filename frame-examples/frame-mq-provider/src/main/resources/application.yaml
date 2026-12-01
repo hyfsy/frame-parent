@@ -1,0 +1,35 @@
+#debug: true
+server:
+  port: 8086
+spring:
+  application:
+    name: demo-service-mq-provider
+#  jackson:
+#    parser:
+#      allow-unquoted-control-chars: true
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: TEST
+    # addresses: "amqp://guest:guest@localhost:5672/TEST"
+    # 启用发布确认和返回功能，确保消息成功消费
+    publisher-confirms: true
+    # publisher-confirm-type: none
+    publisher-returns: true
+    # 启用模板的重试功能
+    template:
+      # exchange: ${spring.application.name}
+      # mandatory: true
+      retry:
+        enabled: true
+        initial-interval: 2000
+        multiplier: 2
+    # 启用监听器的重试功能
+    listener:
+      simple:
+        retry:
+          enabled: true
+          initial-interval: 2000
+          multiplier: 2

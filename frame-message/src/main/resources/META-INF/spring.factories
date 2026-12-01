@@ -1,0 +1,6 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  io.github.hyfsy.frame.message.config.MQConfiguration,\
+  io.github.hyfsy.frame.message.rocketmq.RocketMQConfiguration,\
+  io.github.hyfsy.frame.message.rabbitmq.RabbitMQConfiguration
+org.springframework.boot.env.EnvironmentPostProcessor=\
+  io.github.hyfsy.frame.message.rabbitmq.RabbitMessagePropertiesEnvironmentPostProcessor

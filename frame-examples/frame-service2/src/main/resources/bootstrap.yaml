@@ -1,0 +1,23 @@
+spring:
+  cloud:
+    nacos:
+      config:
+#        file-extension: yaml
+        extension-configs:
+          - data-id: log.yaml
+            refresh: true
+#          - data-id: demo-config.yaml
+#            refresh: true
+
+
+# log.yaml
+#logging:
+#  level:
+#    ROOT: info
+#    abc: debug
+#    abbbbddddbdddddbbb: debug
+#frame:
+#  shadow:
+#    log:
+#      enabled: true
+#      #path: C:\Users\user\logs\frame\shadow

@@ -1,0 +1,6 @@
+
+# Application Listeners
+#org.springframework.context.ApplicationListener=\
+#org.springframework.boot.autoconfigure.BackgroundPreinitializer
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  io.github.hyfsy.frame.examples.service.dep.AccountGovernanceConfiguration

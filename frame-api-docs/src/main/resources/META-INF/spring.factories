@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  io.github.hyfsy.frame.api.docs.config.SpringDocGroupedOpenApiConfiguration,\
+  io.github.hyfsy.frame.api.docs.config.SpringDocAggregateConfiguration

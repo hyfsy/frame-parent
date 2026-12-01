@@ -1,0 +1,166 @@
+#debug: true
+server:
+  port: 8081
+  shutdown: graceful
+rocketmq:
+  name-server: "localhost:9876"
+  producer:
+    group: ${spring.application.name}
+    namespace: demo
+  consumer:
+    group: ${spring.application.name}
+    namespace: demo
+frame:
+  governance:
+#    config:
+#      id: file:C:\\Users\\user\\Desktop\\test\\project\\frame-parent\\frame-examples\\frame-service2\\src\\main\\resources\\governance.json
+    rocketmq:
+      enabled: false
+#       consume-non-baseline-message: true
+      filter-side: server
+#       ignored-tags: hyf2
+  plugin:
+    control:
+      sql:
+        dialect-translation: false
+  message:
+    rabbitmq:
+      delayed-plugin-enabled: false
+    exactly-once:
+      clean-interval: 1m
+      clean-before: 1m
+#  websocket:
+#    enabled: false
+#    api-path: /api/ws
+#  switch:
+#    data-id: switch.yaml
+#    global-config-tag: global
+  shadow:
+    enabled: false
+    log:
+      enabled: false
+#  route:
+#    swimming-lane:
+#      version: 2
+spring:
+  application:
+    name: demo-service
+  datasource:
+#    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/test?serverTimezone=UTC
+    username: root
+    password: qqqqq
+  cloud:
+    nacos:
+      discovery:
+        metadata:
+#          tag: hyf3
+##          account: hyf
+          account: hyf,hyf1
+          zone: sh
+#      config:
+#        file-extension: yaml
+#        extension-configs:
+#          - data-id: log.yaml
+#            refresh: true
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: TEST
+#    addresses: "amqp://guest:guest@localhost:5672/TEST"
+    # 启用发布确认和返回功能，确保消息成功消费
+    publisher-confirms: true
+#    publisher-confirm-type: none
+    publisher-returns: true
+    # 启用模板的重试功能
+    template:
+#      exchange: ${spring.application.name}
+#      mandatory: true
+      retry:
+        enabled: true
+        initial-interval: 2000
+        multiplier: 2
+    # 启用监听器的重试功能
+    listener:
+      simple:
+        retry:
+          enabled: true
+          initial-interval: 2000
+          multiplier: 2
+  redis:
+    host: localhost
+    port: 6379
+    password: ""          # 无密码则留空或删除
+    database: 0           # 默认 DB
+    timeout: 3000ms       # 连接超时
+    # 连接池配置（需 commons-pool2）
+    lettuce:
+      pool:
+        max-active: 8     # 最大连接数
+        max-idle: 8       # 最大空闲连接
+        min-idle: 0       # 最小空闲连接
+        max-wait: -1ms    # 获取连接最大等待时间
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/demo
+
+#debug: true
+
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: shutdown
+#  endpoint:
+#    shutdown:
+#      enabled: true
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+xxl:
+  job:
+    admin:
+      addresses: http://127.0.0.1:5080/xxl-job-admin/ # 任务中心地址
+    accessToken: default_token
+    executor:
+      appname: ${spring.application.name} # 任务名称 见名之意且唯一
+      address:
+      ip: 127.0.0.1
+      port: 9001 #指定任务工程与admin工程心跳检测端口 注意该端口不是你的服务的端口,是特别指定的端口
+      logpath: D:/logs/xxl-job/stock-job/ # 日志文件路径
+      logretentiondays: 3  # 日志文件保存天数
+#dubbo:
+#  application:
+#    id: ${spring.application.name}
+##    logger: slf4j
+#  protocol:
+#    name: dubbo
+#    port: 20880
+#  registry:
+#    id: registry-nacos
+#    address: nacos://127.0.0.1:8848
+#    parameters:
+#      account: hyf
+#  config-center:
+#    id: config-nacos
+#    address: nacos://127.0.0.1:8848
+#  metadata-report:
+#    id: metadata-nacos
+#    address: nacos://127.0.0.1:8848
+#  provider:
+#    parameters:
+#      account: hyf
+#  registries:
+#    nacos1:
+#      id: nacos
+#      address: nacos://127.0.0.1:8848
+#      parameters:
+#        account: hyf
+#  config-centers:
+#    nacos1:
+#      id: nacos
+#      address: nacos://127.0.0.1:8848

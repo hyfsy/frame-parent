@@ -1,0 +1,14 @@
+create table t_demo
+(
+    c_id                 bigint unsigned primary key,
+    c_uuid               binary(16),
+    c_his_uuid           binary(16),
+    c_creator_id         bigint unsigned,
+    c_created_timestamp  timestamp,
+    c_modifier_id        bigint unsigned,
+    c_modified_timestamp timestamp,
+    c_organization_id    bigint unsigned,
+    c_tenant_id          bigint unsigned,
+    c_revision           int unsigned,
+    c_is_deleted         tinyint unsigned
+);

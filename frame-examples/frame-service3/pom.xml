@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.github.hyfsy</groupId>
+        <artifactId>frame-examples</artifactId>
+        <version>${frame-parent.version}</version>
+    </parent>
+    <artifactId>frame-service3</artifactId>
+
+    <properties>
+        <!-- <asm.version>5.0.3</asm.version> -->
+        <asm.version>5.2</asm.version>
+    </properties>
+
+    <dependencies>
+        <!-- <dependency> -->
+        <!--     <groupId>log4j</groupId> -->
+        <!--     <artifactId>log4j</artifactId> -->
+        <!--     <version>1.2.17</version> -->
+        <!-- </dependency> -->
+
+        <!-- <dependency> -->
+        <!--     <groupId>org.ow2.asm</groupId> -->
+        <!--     <artifactId>asm</artifactId> -->
+        <!--     <version>${asm.version}</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.ow2.asm</groupId> -->
+        <!--     <artifactId>asm-analysis</artifactId> -->
+        <!--     <version>${asm.version}</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.ow2.asm</groupId> -->
+        <!--     <artifactId>asm-commons</artifactId> -->
+        <!--     <version>${asm.version}</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.ow2.asm</groupId> -->
+        <!--     <artifactId>asm-tree</artifactId> -->
+        <!--     <version>${asm.version}</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.ow2.asm</groupId> -->
+        <!--     <artifactId>asm-util</artifactId> -->
+        <!--     <version>${asm.version}</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.ow2.asm</groupId> -->
+        <!--     <artifactId>asm-test</artifactId> -->
+        <!-- <version>${asm.version}</version> -->
+        <!-- </dependency> -->
+
+        <dependency>
+            <groupId>cglib</groupId>
+            <artifactId>cglib</artifactId>
+            <version>${cglib.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>redis.clients</groupId>
+            <artifactId>jedis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.data</groupId>
+            <artifactId>spring-data-redis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.redisson</groupId>
+            <artifactId>redisson</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+            <!-- 高版本测试 -->
+            <!-- <version>2.0.52</version> -->
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-ui</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.github.xiaoymin</groupId>
+            <artifactId>knife4j-springdoc-ui</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.github.hyfsy</groupId>
+            <artifactId>frame-api-docs</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.github.hyfsy</groupId>
+            <artifactId>frame-message</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.github.hyfsy</groupId>
+            <artifactId>frame-switch</artifactId>
+        </dependency>
+        <!-- <dependency> -->
+        <!--     <groupId>io.github.hyfsy</groupId> -->
+        <!--     <artifactId>demo-plugin-api</artifactId> -->
+        <!--     <version>1.0.0-SNAPSHOT</version> -->
+        <!-- </dependency> -->
+        <dependency>
+            <groupId>io.github.hyfsy</groupId>
+            <artifactId>frame-plugin-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.github.hyfsy</groupId>
+            <artifactId>frame-route</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.github.hyfsy</groupId>
+            <artifactId>frame-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

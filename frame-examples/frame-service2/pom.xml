@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.github.hyfsy</groupId>
+        <artifactId>frame-examples</artifactId>
+        <version>${frame-parent.version}</version>
+    </parent>
+    <artifactId>frame-service2</artifactId>
+
+    <!-- <properties> -->
+    <!--     <spring-cloud.version>2021.0.4</spring-cloud.version> -->
+    <!--     <spring-boot.version>2.6.11</spring-boot.version> -->
+    <!--     <spring-cloud-alibaba.version>2.1.2.RELEASE</spring-cloud-alibaba.version> -->
+    <!-- </properties> -->
+
+    <dependencies>
+
+        <!-- <dependency> -->
+        <!--     <groupId>com.alibaba</groupId> -->
+        <!--     <artifactId>hotcode2</artifactId> -->
+        <!--     <version>1.0.0</version> -->
+        <!--     <scope>system</scope> -->
+        <!--     <systemPath>C:\\Users\\user\\Desktop\\test\\ali\\hotcode\\hotcode2\\hotcode2.core\\target\\hotcode2.jar</systemPath> -->
+        <!-- </dependency> -->
+
+        <dependency>
+            <groupId>io.github.hyfsy</groupId>
+            <artifactId>frame-websocket</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-websocket</artifactId>
+        </dependency>
+
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.dubbo</groupId> -->
+        <!--     <artifactId>dubbo-registry-nacos</artifactId> -->
+        <!--     <version>2.7.6</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.dubbo</groupId> -->
+        <!--     <artifactId>dubbo-configcenter-nacos</artifactId> -->
+        <!--     <version>2.7.6</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.dubbo</groupId> -->
+        <!--     <artifactId>dubbo-metadata-report-nacos</artifactId> -->
+        <!--     <version>2.7.6</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.dubbo</groupId> -->
+        <!--     <artifactId>dubbo-config-spring</artifactId> -->
+        <!--     <version>2.7.6</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.dubbo</groupId> -->
+        <!--     <artifactId>dubbo-serialization-hessian2</artifactId> -->
+        <!--     <version>2.7.6</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>com.alibaba.cloud</groupId> -->
+        <!--     <artifactId>spring-cloud-starter-dubbo</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.springframework.boot</groupId> -->
+        <!--     <artifactId>spring-boot-starter-data-mongodb</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.redisson</groupId> -->
+        <!--     <artifactId>redisson-spring-boot-starter</artifactId> -->
+        <!-- </dependency> -->
+        <!-- &lt;!&ndash; 若使用连接池（推荐），需额外引入 commons-pool2 &ndash;&gt; -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.commons</groupId> -->
+        <!--     <artifactId>commons-pool2</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.springframework.boot</groupId> -->
+        <!--     <artifactId>spring-boot-starter-data-redis</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.springframework</groupId> -->
+        <!--     <artifactId>spring-context-support</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.springframework</groupId> -->
+        <!--     <artifactId>spring-tx</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>com.xuxueli</groupId> -->
+        <!--     <artifactId>xxl-job-core</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.quartz-scheduler</groupId> -->
+        <!--     <artifactId>quartz</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>com.alibaba</groupId> -->
+        <!--     <artifactId>fastjson</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>com.aliyun.openservices</groupId> -->
+        <!--     <artifactId>ons-client-ext</artifactId> -->
+        <!--     <version>1.8.4.Final</version> -->
+        <!-- </dependency> -->
+        <dependency>
+            <groupId>com.hyf.hotrefresh</groupId>
+            <artifactId>hot-refresh-server</artifactId>
+            <version>1.2.6-SNAPSHOT</version>
+        </dependency>
+        <!-- <dependency> -->
+        <!--     <groupId>org.springframework.boot</groupId> -->
+        <!--     <artifactId>spring-boot-starter-actuator</artifactId> -->
+        <!-- </dependency> -->
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+            <!-- <exclusions> -->
+            <!--     <exclusion> -->
+            <!--         <groupId>org.springframework.cloud</groupId> -->
+            <!--         <artifactId>spring-cloud-starter-netflix-ribbon</artifactId> -->
+            <!--     </exclusion> -->
+            <!-- </exclusions> -->
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+        </dependency>
+        <!-- <dependency> -->
+        <!--     <groupId>org.springframework.cloud</groupId> -->
+        <!--     <artifactId>spring-cloud-starter-openfeign</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.springframework.cloud</groupId> -->
+        <!--     <artifactId>spring-cloud-starter-netflix-ribbon</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.springframework.cloud</groupId> -->
+        <!--     <artifactId>spring-cloud-starter-loadbalancer</artifactId> -->
+        <!-- </dependency> -->
+        <dependency>
+            <groupId>io.github.hyfsy</groupId>
+            <artifactId>frame-message</artifactId>
+        </dependency>
+        <!-- <dependency> -->
+        <!--     <groupId>org.springframework.boot</groupId> -->
+        <!--     <artifactId>spring-boot-starter-amqp</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.rocketmq</groupId> -->
+        <!--     <artifactId>rocketmq-spring-boot-starter</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>mysql</groupId> -->
+        <!--     <artifactId>mysql-connector-java</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>com.baomidou</groupId> -->
+        <!--     <artifactId>mybatis-plus-boot-starter</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.springframework.boot</groupId> -->
+        <!--     <artifactId>spring-boot-starter-jdbc</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>io.seata</groupId> -->
+        <!--     <artifactId>seata-spring-boot-starter</artifactId> -->
+        <!--     <optional>true</optional> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.shardingsphere</groupId> -->
+        <!--     <artifactId>shardingsphere-sql-parser-engine</artifactId> -->
+        <!--     <version>${shardingsphere.version}</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.shardingsphere</groupId> -->
+        <!--     <artifactId>shardingsphere-sql-parser-mysql</artifactId> -->
+        <!--     <version>${shardingsphere.version}</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.shardingsphere</groupId> -->
+        <!--     <artifactId>shardingsphere-sql-parser-postgresql</artifactId> -->
+        <!--     <version>${shardingsphere.version}</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.shardingsphere</groupId> -->
+        <!--     <artifactId>shardingsphere-sql-parser-oracle</artifactId> -->
+        <!--     <version>${shardingsphere.version}</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.shardingsphere</groupId> -->
+        <!--     <artifactId>shardingsphere-sql-parser-sqlserver</artifactId> -->
+        <!--     <version>${shardingsphere.version}</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>org.apache.shardingsphere</groupId> -->
+        <!--     <artifactId>shardingsphere-sql-parser-opengauss</artifactId> -->
+        <!--     <version>${shardingsphere.version}</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>io.github.hyfsy</groupId> -->
+        <!--     <artifactId>demo-plugin-api</artifactId> -->
+        <!--     <version>1.0.0-SNAPSHOT</version> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>io.github.hyfsy</groupId> -->
+        <!--     <artifactId>frame-plugin-core</artifactId> -->
+        <!-- </dependency> -->
+        <!-- <dependency> -->
+        <!--     <groupId>io.github.hyfsy</groupId> -->
+        <!--     <artifactId>frame-switch</artifactId> -->
+        <!-- </dependency> -->
+        <dependency>
+            <groupId>io.github.hyfsy</groupId>
+            <artifactId>frame-route</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.github.hyfsy</groupId>
+            <artifactId>frame-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+    </dependencies>
+</project>

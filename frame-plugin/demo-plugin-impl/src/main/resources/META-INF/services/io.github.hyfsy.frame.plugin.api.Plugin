@@ -1,0 +1,3 @@
+io.github.hyfsy.frame.plugin.demo.impl.TestPluginImpl
+#io.github.hyfsy.frame.plugin.demo.impl.TestSqlPluginImpl
+io.github.hyfsy.frame.plugin.demo.impl.TestSqlPluginImpl2

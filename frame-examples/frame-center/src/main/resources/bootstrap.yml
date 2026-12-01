@@ -1,0 +1,91 @@
+
+server:
+  port: 8074
+  servlet:
+    context-path: /
+  tomcat:
+    uri-encoding: UTF-8
+spring:
+  profiles:
+    active: dev
+  application:
+    name: frame-center
+  cloud:
+    nacos:
+#      config:
+#        server-addr: ${server-addr}
+#        file-extension: yaml
+##        namespace: ${namespace}
+##        group: ${namespace}
+##        username: ${accesskey}
+##        password: ${accesspwd}
+#
+#        extension-configs:
+##          # 加载 数据库 配置
+##          - data-id: datasource-shardingsphere.yaml
+##            group: common
+##            refresh: true
+##          # 加载 redis 配置
+##          - data-id: redis-${redis.type}.yaml
+##            group: common
+##            refresh: true
+##          # 加载 rabbitmq 配置
+##          - data-id: rabbitmq.yaml
+##            group: common
+##            refresh: true
+##          # 加载 mongodb 配置
+##          - data-id: mongodb.yaml
+##            group: common
+##            refresh: true
+##          # 加载 mybatis 配置
+##          - data-id: mybatis.yaml
+##            group: common
+##            refresh: true
+#          # 加载 logging 配置
+#          - data-id: logging.yaml
+#            group: common
+#            refresh: true
+#          # 加载 frame-center 配置
+#          - data-id: frame-center.yaml
+#            group: ${namespace}
+#            refresh: true
+##          # 加载 xxl-job 配置
+##          - data-id: xxl.yaml
+##            group: common
+##            refresh: true
+#          # 加载 envconfig 全局配置
+#          - data-id: envconfig-${spring.profiles.active}.properties
+#            group: common
+#            refresh: true
+#            # 加载 license 全局配置
+#          - data-id: license.properties
+#            group: common
+#            refresh: true
+
+      discovery:
+        server-addr: ${server-addr:localhost}
+        server-addrs: ${MES_NACOS_SERVERS:${MES_NACOS_SERVER}}
+#        server-addrs: ${server-addrs}
+#        server-addrs: 172.16.22.29:9000,172.16.22.30:9000,172.16.22.31:9000
+#        ip: ${hostaddr}
+#        port: ${server.port}
+#        namespace: ${namespace}
+#        username: ${accesskey}
+#        password: ${accesspwd}
+#        metadata:
+#          account: ""
+#          identifier: node03
+#        multi:
+#          - server-addr: 172.16.22.31:9000
+#            metadata:
+#              identifier: node05
+#          - server-addr: nacos2:9000
+#            metadata:
+#              identifier: node02
+  main:
+    allow-bean-definition-overriding: true
+
+#management:
+#  endpoints:
+#    enabled-by-default: false
+

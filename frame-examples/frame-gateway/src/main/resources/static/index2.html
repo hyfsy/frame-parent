@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <title>Application</title>
+</head>
+<body>
+
+<button type="button" onclick="connect()">connect</button>
+<br/>
+<button type="button" onclick="send()">send</button>
+<br/>
+<button type="button" onclick="closeS()">close</button>
+<br/>
+
+<script src="index2.js"></script>
+<script>
+
+    var service = "demo";
+    var endpoint = "/demo/1";
+
+    var webSocketClient = null;
+
+    function connect() {
+        // webSocketClient = createWebSocketClient("localhost", 8088);
+        webSocketClient = createWebSocketClient("ws://localhost:8088/api/gws");
+        webSocketClient.registerHandler(service, endpoint, {
+            onmessage: function (payload, message) {
+                console.info("onsuccess", payload, message);
+            },
+            onerror: function (error, message) {
+                console.error("onerror", error, message);
+            },
+            onclose: function (message) {
+                console.warn("onclose", message);
+            }
+        });
+    }
+
+    var headers = {
+        "h1": "h1"
+    };
+
+    var payload = {
+        "a": "1",
+        "b": 2,
+        "c": {
+            "a": 1
+        }
+    };
+
+    function send() {
+        console.info("send");
+        webSocketClient.sendMessage(service, endpoint, headers, payload);
+    }
+
+    function closeS() {
+        console.info("close");
+        webSocketClient.close();
+    }
+
+</script>
+</body>
+</html>

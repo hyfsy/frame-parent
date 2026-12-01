@@ -1,0 +1,92 @@
+#debug: true
+server:
+  port: 8092
+  shutdown: graceful
+frame:
+  governance:
+    rocketmq:
+      enabled: false
+#        consume-non-baseline-message: true
+      filter-side: server
+  #        ignored-tags: hyf2
+  message:
+    rabbitmq:
+      delayed-plugin-enabled: false
+    exactly-once:
+      clean-interval: 1m
+      clean-before: 1m
+  websocket:
+    enabled: false
+#    api-path: /api/ws
+#  switch:
+#    data-id: switch.yaml
+#    global-config-tag: global
+  shadow:
+    enabled: true
+    log:
+      enabled: false
+spring:
+  application:
+    name: demo-service
+  datasource:
+#    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/test?serverTimezone=UTC
+    username: root
+    password: qqqqq
+  cloud:
+    nacos:
+      discovery:
+        metadata:
+#          tag: hyf3
+##          account: hyf
+          account: hyf,hyf1
+          zone: sh
+#      config:
+#        file-extension: yaml
+#        extension-configs:
+#          - data-id: log.yaml
+#            refresh: true
+
+#debug: true
+
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: shutdown
+#  endpoint:
+#    shutdown:
+#      enabled: true
+dubbo:
+  application:
+    id: ${spring.application.name}
+    metadata-type: local
+  #    logger: slf4j
+  protocol:
+    name: dubbo
+    port: 20881
+  registry:
+    id: registry-nacos
+    address: nacos://127.0.0.1:8848
+    parameters:
+      account: hyf
+  config-center:
+    id: config-nacos
+    address: nacos://127.0.0.1:8848
+  metadata-report:
+    id: metadata-nacos
+    address: nacos://127.0.0.1:8848
+  provider:
+    parameters:
+      account: hyf
+#  registries:
+#    nacos1:
+#      id: nacos
+#      address: nacos://127.0.0.1:8848
+#      parameters:
+#        account: hyf
+#  config-centers:
+#    nacos1:
+#      id: nacos
+#      address: nacos://127.0.0.1:8848

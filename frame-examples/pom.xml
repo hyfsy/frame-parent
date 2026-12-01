@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.github.hyfsy</groupId>
+        <artifactId>frame-parent</artifactId>
+        <version>${frame-parent.version}</version>
+    </parent>
+    <artifactId>frame-examples</artifactId>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>frame-gateway</module>
+        <module>frame-service</module>
+        <module>frame-service2</module>
+        <module>frame-service3</module>
+        <module>frame-service5</module>
+        <module>frame-service-war</module>
+        <module>frame-mq-consumer</module>
+        <module>frame-mq-provider</module>
+        <module>frame-imd</module>
+        <!--<module>frame-transfer</module>-->
+        <module>frame-center</module>
+        <module>frame-javaparser</module>
+        <module>frame-dubbo</module>
+        <module>frame-backup</module>
+    </modules>
+
+</project>

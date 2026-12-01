@@ -1,0 +1,66 @@
+{
+  "Download": {
+    "downloadRoot": "https://res.ds.qq.com/",
+    "songresRoot": "SongRes/",
+    "tableRoot": "Table/Release/"
+  },
+  "Network": {
+    "gatewayDomain": "0.0.0.0",
+    "gatewayPort": 0,
+    "QQ": {
+      "iOS": {
+        "gatewayDomain": "0.0.0.0",
+        "gatewayPort": 0,
+        "gatewayTCPDomain": "0.0.0.0",
+        "gatewayTCPPort": 0,
+        "gatewayEncryptTCPDomain": "sq.game.ds.qq.com",
+        "gatewayEncryptTCPPort": 16001
+      },
+      "Android": {
+        "gatewayDomain": "0.0.0.0",
+        "gatewayPort": 0,
+        "gatewayTCPDomain": "0.0.0.0",
+        "gatewayTCPPort": 0,
+        "gatewayEncryptTCPDomain": "sq.game.ds.qq.com",
+        "gatewayEncryptTCPPort": 16001
+      }
+    },
+    "Weixin": {
+      "iOS": {
+        "gatewayDomain": "0.0.0.0",
+        "gatewayPort": 0,
+        "gatewayTCPDomain": "0.0.0.0",
+        "gatewayTCPPort": 0,
+        "gatewayEncryptTCPDomain": "wx.game.ds.qq.com",
+        "gatewayEncryptTCPPort": 16002
+      },
+      "Android": {
+        "gatewayDomain": "0.0.0.0",
+        "gatewayPort": 0,
+        "gatewayTCPDomain": "0.0.0.0",
+        "gatewayTCPPort": 0,
+        "gatewayEncryptTCPDomain": "wx.game.ds.qq.com",
+        "gatewayEncryptTCPPort": 16002
+      }
+    }
+  },
+  "Setting": {
+    "QQLoginEnabled": true,
+    "WeixinLoginEnabled": true
+  },
+  "Update": {
+    "ChannelID": 0,
+    "iOSType": 1,
+    "iOSVersion": "2.9.9.29116",
+    "iOSBuildVer": "29116",
+    "iOSURL": "https://itunes.apple.com/cn/app/jie-zou-da-shi/id493901993?mt=8",
+    "iOSChannel": 1001366,
+    "iOSChannelDomain": "download.965466300-1-1.gcloudsvcs.com",
+    "AndroidType": 2,
+    "AndroidVersion": "2.9.9.29116",
+    "AndroidBuildVer": "29116",
+    "AndroidURL": "",
+    "AndroidChannel": 1001361,
+    "AndroidChannelDomain": "download.965466300-1-1.gcloudsvcs.com"
+  }
+}

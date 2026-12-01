@@ -1,0 +1,60 @@
+{
+  "serviceGovernanceConfigs" : {
+    "demo-service" : {
+      "serviceName" : "demo-service",
+      "losslessConfig" : {
+        "enabled": true,
+        "delayTime":2,
+        "warmupTime": 10,
+        "notice": true
+      },
+      "availabilityZoneConfig" : {
+        "enabled": true,
+        "ratio" : 60
+      },
+      "messageGrayConfig" : {
+        "enabled": false,
+        "filterSide": "CLIENT"
+	  },
+      "swimmingLaneConfig" : {
+        "strict" : false,
+        "swimmingLaneMap" : {
+          "" : {
+            "tag" : "",
+            "rules" : [ ],
+            "enableRules" : true,
+            "ratio" : 0,
+            "fallbackTag" : null,
+            "priority" : 0
+          },
+          "hyf" : {
+            "tag" : "hyf",
+            "rules" : [ ],
+            "enableRules" : true,
+            "ratio" : 0,
+            "fallbackTag" : null,
+            "priority" : 10
+          },
+          "hyf1" : {
+            "tag" : "hyf1",
+            "rules" : [{
+				"paths" : [ "/send" ],
+				"conditionMode" : "ANY",
+				"restItems" : [{
+					"type" : "HEADER",
+					"name" : "account",
+					"condition" : "EXACT",
+					"value" : "hyf1"
+				}],
+				"priority" : 10
+			}],
+            "enableRules" : true,
+            "ratio" : 0,
+            "fallbackTag" : "hyf2",
+            "priority" : 3
+          }
+        }
+      }
+    }
+  }
+}

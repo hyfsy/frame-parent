@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: plugin-local
+server:
+  port: 8372
+frame:
+  plugin:
+    append-to-app-class-loader-search: false
+    load-dir: C:\\Users\\user\\Desktop\\test\\project\\frame-parent\\frame-plugin\\demo-traditional-app\\plugins

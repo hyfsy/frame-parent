@@ -1,0 +1,45 @@
+#debug: true
+server:
+  port: 8090
+spring:
+  application:
+    name: demo-service5
+  #  datasource:
+  ##    type: com.alibaba.druid.pool.DruidDataSource
+  #    driver-class-name: com.mysql.cj.jdbc.Driver
+  #    url: jdbc:mysql://localhost:3306/test?serverTimezone=UTC
+  #    username: root
+  #    password: qqqqq
+  cloud:
+    nacos:
+      config:
+        server-addr: localhost:8848
+        file-extension: "yaml"
+        namespace: public
+        group: DEFAULT_GROUP
+        #        username: nacos
+        #        password: nacos
+        encode: "UTF-8"
+        extension-configs:
+          - data-id: switcher.yaml
+            group: DEFAULT_GROUP
+            refresh: true
+      discovery:
+        metadata:
+          account: hyf,hyf1
+        server-addr: localhost:8848
+        #        username: nacos
+        #        password: nacos
+        namespace: public
+        group: DEFAULT_GROUP
+        port: ${server.port}
+        ip: 1.1.1.1
+#        server-addrs: localhost:8848,localhost:8849,localhost:8850
+#        endpoint: xxx
+#        endpoints: xxx,yyy
+#        multi:
+#          - server-addr: localhost:8849
+#          - server-addr: localhost:8850
+logging:
+  level:
+    com.alibaba.nacos.client.config.impl.ClientWorker: warn

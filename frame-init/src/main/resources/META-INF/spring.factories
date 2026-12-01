@@ -1,0 +1,6 @@
+org.springframework.context.ApplicationContextInitializer=\
+  io.github.hyfsy.frame.init.AsyncInitApplicationContextInitializer
+#org.springframework.boot.SpringApplicationRunListener=\
+#  io.github.hyfsy.frame.init.SystemLoadLogListener
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  io.github.hyfsy.frame.init.config.RhinoBootTurboConfiguration

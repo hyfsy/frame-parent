@@ -1,0 +1,8 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  io.github.hyfsy.frame.core.FrameAutoConfiguration,\
+  io.github.hyfsy.frame.core.FrameApiAutoConfiguration,\
+  io.github.hyfsy.frame.core.validation.ValidationAutoConfiguration,\
+  io.github.hyfsy.frame.core.domain.DomainAutoConfiguration,\
+  io.github.hyfsy.frame.core.i18n.I18NAutoConfiguration,\
+  io.github.hyfsy.frame.core.enhance.EnhancerConfiguration
+
