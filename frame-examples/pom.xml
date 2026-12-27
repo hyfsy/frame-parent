@@ -25,6 +25,7 @@
         <module>frame-javaparser</module>
         <module>frame-dubbo</module>
         <module>frame-backup</module>
+        <module>frame-ai</module>
     </modules>
 
 </project>
